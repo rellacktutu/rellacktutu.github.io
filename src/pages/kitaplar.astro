@@ -1,0 +1,47 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import Kart from '../components/Kart.astro';
+import Lamba from '../components/Lamba.astro';
+import { adres, eserleri, turuOlan, yazilariGetir } from '../yazilar';
+
+const yazilar = turuOlan(await yazilariGetir(), 'kitap');
+const kitaplar = eserleri(yazilar, 'kitap');
+const renkler = ['kirmizi', 'sari', 'beyaz', 'koyu'];
+const aralar = [
+  ['pembe', 34, 270],
+  ['koyu', 46, 300],
+  ['gul', 30, 310],
+  ['kirmizi', 40, 280],
+] as const;
+// Uzun adlar uzun sırt ister.
+const boy = (ad: string, kisi: string) => Math.min(400, Math.max(290, Math.max(ad.length * 12.5, kisi.length * 8.5) + 44));
+---
+
+<Sayfa baslik="Kitaplar" aciklama="Üzerine yazdığım kitaplar.">
+  <section class="raf-bolumu">
+    <div class="kap giris">
+      <h1>Kitaplar</h1>
+      <p>{kitaplar.length ? 'Rafta yazısı olan kitaplar. Sırtına tıklayınca yazısı açılır.' : 'Rafa ilk kitap yakında geliyor.'}</p>
+    </div>
+    <div class="kap raf">
+      {
+        (kitaplar.length ? kitaplar : aralar.map(() => null)).map((k, i) => {
+          const [renk, en, yukseklik] = aralar[i % aralar.length];
+          return (
+            <>
+              {k && (
+                <a class:list={['sirt', renkler[i % renkler.length]]} href={adres(k.yazi)} style={`height: ${boy(k.eser.ad, k.eser.kisi)}px`}>
+                  <strong>{k.eser.ad}</strong>
+                  <span>{k.eser.kisi}</span>
+                </a>
+              )}
+              <div class:list={['sirt', renk]} style={`width: ${en}px; height: ${yukseklik}px`} aria-hidden="true" />
+            </>
+          );
+        })
+      }
+      <Lamba />
+    </div>
+  </section>
+  {yazilar.length > 0 && <section class="kap bolum"><div class="izgara dar">{yazilar.map((y) => <Kart yazi={y} />)}</div></section>}
+</Sayfa>

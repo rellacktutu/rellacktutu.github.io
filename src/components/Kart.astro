@@ -1,0 +1,18 @@
+---
+import { adres, cizimi, eserSatiri, etiket, tarihYaz, type Yazi } from '../yazilar';
+
+interface Props {
+  yazi: Yazi;
+  cizimli?: boolean;
+  seviye?: 'h2' | 'h3';
+}
+const { yazi, cizimli = true, seviye: Baslik = 'h2' } = Astro.props;
+---
+
+<article class:list={['kart', !cizimli && 'cizgili']}>
+  {cizimli && <div class="cizim" set:html={cizimi(yazi)} />}
+  <div class="bilgi">{etiket(yazi)}, {tarihYaz(yazi.data.tarih)}</div>
+  <Baslik><a href={adres(yazi)}>{yazi.data.baslik}</a></Baslik>
+  <p class="eser">{eserSatiri(yazi)}</p>
+  <p>{yazi.data.ozet}</p>
+</article>

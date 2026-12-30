@@ -1,0 +1,16 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import Koltuklar from '../components/Koltuklar.astro';
+import Lamba from '../components/Lamba.astro';
+import { Content } from '../icerik/hakkimda.md';
+---
+
+<Sayfa baslik="Hakkımda">
+  <section class="hakkimda">
+    <div class="kap">
+      <div class="resim"><Lamba /></div>
+      <div class="tanitim"><Content /></div>
+    </div>
+  </section>
+  <div class="koltuk-bandi"><Koltuklar /></div>
+</Sayfa>

@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Sayfa from '../../layouts/Sayfa.astro';
+import { cizimi, etiket, tarihYaz, yazilariGetir, type Yazi } from '../../yazilar';
+
+export async function getStaticPaths() {
+  return (await yazilariGetir()).map((yazi) => ({ params: { id: yazi.id }, props: { yazi } }));
+}
+
+const { yazi } = Astro.props as { yazi: Yazi };
+const { Content } = await render(yazi);
+const { baslik, ozet, tarih, eserler } = yazi.data;
+---
+
+<Sayfa baslik={baslik} aciklama={ozet}>
+  <article>
+    <div class="perde">
+      <div class="kap yazi-ust">
+        <div>
+          <div class="tur">{etiket(yazi)}</div>
+          <h1>{baslik}</h1>
+          <p>{ozet}</p>
+          <time datetime={tarih.toISOString().slice(0, 10)}>{tarihYaz(tarih)}</time>
+        </div>
+        <div class="cizim" set:html={cizimi(yazi)} />
+      </div>
+    </div>
+    <div class="metin">
+      <Content />
+      <div class="kunye">
+        {eserler.map((e) => <div><strong>{e.ad}</strong><br />{[e.kisi, e.tur === 'kitap' ? 'kitap' : 'film', e.yil].filter(Boolean).join(', ')}</div>)}
+      </div>
+      <a class="don" href="/">Tüm yazılara dön</a>
+    </div>
+  </article>
+</Sayfa>

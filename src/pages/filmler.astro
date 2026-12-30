@@ -1,0 +1,31 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import Kart from '../components/Kart.astro';
+import { cizimler } from '../cizimler';
+import { adres, cizimi, eserleri, turuOlan, yazilariGetir } from '../yazilar';
+
+const yazilar = turuOlan(await yazilariGetir(), 'film');
+const filmler = eserleri(yazilar, 'film');
+---
+
+<Sayfa baslik="Filmler" aciklama="Üzerine yazdığım filmler.">
+  <section class="perde film-bolumu">
+    <div class="kap giris">
+      <h1>Filmler</h1>
+      <p>{filmler.length ? 'Yazısı olan filmler. Bir kareye tıklayınca yazısı açılır.' : 'İlk film yazısı yakında geliyor.'}</p>
+    </div>
+    <div class="serit">
+      <div class="kareler">
+        {filmler.map(({ eser, yazi }) => (
+          <a href={adres(yazi)}>
+            <span class="cizim" set:html={cizimi(yazi)} />
+            <strong>{eser.ad}</strong>
+            <span>{[eser.kisi, eser.yil].filter(Boolean).join(', ')}</span>
+          </a>
+        ))}
+        {filmler.length === 0 && <div class="cizim bos" set:html={cizimler.film} />}
+      </div>
+    </div>
+  </section>
+  {yazilar.length > 0 && <section class="kap bolum"><div class="izgara genis">{yazilar.map((y) => <Kart yazi={y} cizimli={false} />)}</div></section>}
+</Sayfa>

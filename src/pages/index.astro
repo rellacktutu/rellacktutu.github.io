@@ -1,0 +1,45 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import Kart from '../components/Kart.astro';
+import Koltuklar from '../components/Koltuklar.astro';
+import { adres, cizimi, tarihYaz, yazilariGetir } from '../yazilar';
+
+const [son, ...onceki] = await yazilariGetir();
+---
+
+<Sayfa>
+  <section class="salon perde">
+    <div class="ekran">
+      <div>
+        <h1>Kitaplar ve filmler üzerine yazılar</h1>
+        <p>Okuduklarım ve izlediklerim bittikten sonra aklımda kalanlar.</p>
+      </div>
+      <div>
+        {
+          son ? (
+            <>
+              <div class="cizim" set:html={cizimi(son)} />
+              <div class="bilgi">Son yazı, {tarihYaz(son.data.tarih)}</div>
+              <h2><a href={adres(son)}>{son.data.baslik}</a></h2>
+              <p>{son.data.ozet}</p>
+            </>
+          ) : (
+            <>
+              <h2>İlk yazı yakında</h2>
+              <p>Işıklar sönmek üzere.</p>
+            </>
+          )
+        }
+      </div>
+    </div>
+    <Koltuklar />
+  </section>
+  {
+    onceki.length > 0 && (
+      <section class="kap bolum">
+        <h2>Önceki yazılar</h2>
+        <div class="izgara">{onceki.map((y) => <Kart yazi={y} seviye="h3" />)}</div>
+      </section>
+    )
+  }
+</Sayfa>

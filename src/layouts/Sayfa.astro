@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/literata';
+import '@fontsource-variable/rethink-sans';
+import '../styles/site.css';
+import { SITE } from '../yazilar';
+
+interface Props {
+  baslik?: string;
+  aciklama?: string;
+}
+const { baslik, aciklama = 'Kitaplar ve filmler üzerine kişisel yazılar.' } = Astro.props;
+const tamBaslik = baslik ? `${baslik} | ${SITE}` : SITE;
+const menu = [
+  ['/kitaplar/', 'Kitaplar'],
+  ['/filmler/', 'Filmler'],
+  ['/hakkimda/', 'Hakkımda'],
+];
+const yol = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{tamBaslik}</title>
+    <meta name="description" content={aciklama} />
+    <meta property="og:title" content={baslik ?? SITE} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(yol, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="ust">
+      <div class="kap">
+        <a class="logo" href="/">
+          <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true">
+            <path d="M6 18V8a6 6 0 0 1 6-6h10a6 6 0 0 1 6 6v10z" fill="#ffd45c"></path>
+            <path d="M1 14a4 4 0 0 1 8 0v6h16v-6a4 4 0 0 1 8 0v14H1z" fill="#f6cfd0"></path>
+          </svg>
+          <span lang="en">{SITE}</span>
+        </a>
+        <nav aria-label="Ana menü">
+          {menu.map(([href, ad]) => <a href={href} aria-current={yol === href ? 'page' : undefined}>{ad}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="alt">
+      <div class="kap"><span lang="en">{SITE}</span><span>Kitaplar ve filmler üzerine kişisel bir blog.</span></div>
+    </footer>
+  </body>
+</html>
