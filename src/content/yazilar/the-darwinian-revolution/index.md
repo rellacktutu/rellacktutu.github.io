@@ -10,6 +10,7 @@ eserler:
     ad: "The Darwinian Revolution"
     kisi: "Michael Ruse"
     yil: 2019
+    puan: 3
 ---
 
 ## The book in brief

@@ -64,6 +64,13 @@ h2 a, h3 a { color: var(--koyu); }
 .bilgi { font: 700 15px/1.5 var(--baslik); color: var(--kirmizi); }
 .kart .eser { font: 500 15px/1.4 var(--baslik); color: #6b3a42; }
 
+.yildizlar { display: flex; gap: 3px; }
+.yildizlar path { fill: var(--pembe); }
+.yildizlar .dolu path { fill: var(--kirmizi); }
+.perde .yildizlar path { fill: rgb(255 255 255 / .25); }
+.perde .yildizlar .dolu path { fill: var(--sari); }
+.kunye .yildizlar { margin-top: 8px; }
+
 /* Kitaplar */
 .giris { padding-block: clamp(32px, 4vw, 56px) 28px; }
 .giris h1 { margin-bottom: 10px; }

@@ -17,6 +17,7 @@ Kitaplar ve filmler üzerine kişisel bir blog. [Astro](https://astro.build) ile
        ad: "Kış Uykusu"
        kisi: "Nuri Bilge Ceylan"
        yil: 2014
+       puan: 4
    ---
 
    Yazın buraya.
@@ -27,6 +28,8 @@ Kitaplar ve filmler üzerine kişisel bir blog. [Astro](https://astro.build) ile
    ```
 
 3. Dosyayı `main` dalına kaydet. Site birkaç dakika içinde kendini günceller.
+
+`puan` 1 ile 5 arası yıldızdır, yazmazsan yıldız görünmez.
 
 `tur` alanı `kitap` ya da `film` olur. Bir yazıda birden fazla eser olabilir. Yazıyı henüz yayınlamak istemiyorsan üst kısma `taslak: true` ekle.
 

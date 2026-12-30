@@ -1,0 +1,16 @@
+---
+interface Props {
+  puan: number;
+}
+const { puan } = Astro.props;
+---
+
+<span class="yildizlar" role="img" aria-label={`5 üzerinden ${puan} yıldız`}>
+  {
+    [1, 2, 3, 4, 5].map((n) => (
+      <svg class:list={{ dolu: n <= puan }} width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z" />
+      </svg>
+    ))
+  }
+</span>

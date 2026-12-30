@@ -18,6 +18,8 @@ const yazilar = defineCollection({
           ad: z.string(),
           kisi: z.string(),
           yil: z.number().optional(),
+          // 1 ile 5 arası yıldız. Yazılmazsa yıldız görünmez.
+          puan: z.number().int().min(1).max(5).optional(),
         }),
       )
       .min(1),

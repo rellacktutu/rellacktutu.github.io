@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Sayfa from '../../layouts/Sayfa.astro';
 import Gorsel from '../../components/Gorsel.astro';
+import Yildizlar from '../../components/Yildizlar.astro';
 import { etiket, tarihYaz, yazilariGetir, type Yazi } from '../../yazilar';
 
 export async function getStaticPaths() {
@@ -11,6 +12,7 @@ export async function getStaticPaths() {
 const { yazi } = Astro.props as { yazi: Yazi };
 const { Content, headings } = await render(yazi);
 const { baslik, ozet, tarih, eserler, dil } = yazi.data;
+const puan = eserler.length === 1 ? eserler[0].puan : undefined;
 const basliklar = headings.filter((h) => h.depth === 2);
 ---
 
@@ -22,6 +24,7 @@ const basliklar = headings.filter((h) => h.depth === 2);
           <div class="tur">{etiket(yazi)}</div>
           <h1 lang={dil}>{baslik}</h1>
           <p>{ozet}</p>
+          {puan && <Yildizlar puan={puan} />}
           <time datetime={tarih.toISOString().slice(0, 10)}>{tarihYaz(tarih)}</time>
         </div>
         <Gorsel yazi={yazi} />
@@ -38,7 +41,7 @@ const basliklar = headings.filter((h) => h.depth === 2);
       }
       <div class="govde" lang={dil}><Content /></div>
       <div class="kunye">
-        {eserler.map((e) => <div><strong>{e.ad}</strong><br />{[e.kisi, e.tur === 'kitap' ? 'kitap' : 'film', e.yil].filter(Boolean).join(', ')}</div>)}
+        {eserler.map((e) => <div><strong>{e.ad}</strong><br />{[e.kisi, e.tur === 'kitap' ? 'kitap' : 'film', e.yil].filter(Boolean).join(', ')}{e.puan && <Yildizlar puan={e.puan} />}</div>)}
       </div>
       <a class="don" href="/">Tüm yazılara dön</a>
     </div>
