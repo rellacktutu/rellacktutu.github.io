@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { cizimi, type Yazi } from '../yazilar';
+
+interface Props {
+  yazi: Yazi;
+}
+const { yazi } = Astro.props;
+const { kapak, eserler } = yazi.data;
+---
+
+{
+  kapak ? (
+    <div class="cizim kapakli">
+      <Image src={kapak} alt={`${eserler[0].ad} kapağı`} height={600} />
+    </div>
+  ) : (
+    <div class="cizim" set:html={cizimi(yazi)} />
+  )
+}

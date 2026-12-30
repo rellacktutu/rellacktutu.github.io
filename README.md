@@ -30,6 +30,10 @@ Kitaplar ve filmler üzerine kişisel bir blog. [Astro](https://astro.build) ile
 
 `tur` alanı `kitap` ya da `film` olur. Bir yazıda birden fazla eser olabilir. Yazıyı henüz yayınlamak istemiyorsan üst kısma `taslak: true` ekle.
 
+Kitabın ya da filmin kapağını göstermek için dosya yerine klasör aç: `kis-uykusu/index.md` ve yanına `kapak.jpg`. Üst kısma `kapak: ./kapak.jpg` ekle.
+
+Kitaplar sayfası yazıları yıllara ayırır. Yıl, yazının tarihinden alınır. Başka bir yılın altında göstermek için `bolum: 2027` ekle. Yazı İngilizceyse `dil: en` yaz.
+
 Yazının çizimini `cizim` ile seçebilirsin: `kitap`, `film`, `saat`, `kar`, `goz`, `kaset`, `kalem`, `satranc`, `resim`. Yazmazsan türüne göre seçilir. Yeni çizimler `src/cizimler.ts` dosyasına eklenir.
 
 Hakkımda metni `src/icerik/hakkimda.md` dosyasında. Adı `ornek-` ile başlayan yazılar örnektir ve sitede yayınlanmaz.

@@ -7,7 +7,7 @@ const adlar = Object.keys(cizimler) as [CizimAdi, ...CizimAdi[]];
 
 const yazilar = defineCollection({
   loader: glob({ base: './src/content/yazilar', pattern: '**/*.md' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     baslik: z.string(),
     ozet: z.string(),
     tarih: z.coerce.date(),
@@ -22,6 +22,12 @@ const yazilar = defineCollection({
       )
       .min(1),
     cizim: z.enum(adlar).optional(),
+    // Kitabın ya da filmin kapak görseli. Varsa çizimin yerine geçer.
+    kapak: image().optional(),
+    // Kitaplar sayfasındaki yıl başlığı. Yazılmazsa yazının tarihinden alınır.
+    bolum: z.number().int().optional(),
+    // Yazı Türkçe değilse dili, örneğin "en".
+    dil: z.string().default('tr'),
     taslak: z.boolean().default(false),
   }),
 });

@@ -2,7 +2,8 @@
 import Sayfa from '../layouts/Sayfa.astro';
 import Kart from '../components/Kart.astro';
 import Koltuklar from '../components/Koltuklar.astro';
-import { adres, cizimi, tarihYaz, yazilariGetir } from '../yazilar';
+import Gorsel from '../components/Gorsel.astro';
+import { adres, tarihYaz, yazilariGetir } from '../yazilar';
 
 const [son, ...onceki] = await yazilariGetir();
 ---
@@ -18,9 +19,9 @@ const [son, ...onceki] = await yazilariGetir();
         {
           son ? (
             <>
-              <div class="cizim" set:html={cizimi(son)} />
+              <Gorsel yazi={son} />
               <div class="bilgi">Son yazı, {tarihYaz(son.data.tarih)}</div>
-              <h2><a href={adres(son)}>{son.data.baslik}</a></h2>
+              <h2><a href={adres(son)} lang={son.data.dil}>{son.data.baslik}</a></h2>
               <p>{son.data.ozet}</p>
             </>
           ) : (

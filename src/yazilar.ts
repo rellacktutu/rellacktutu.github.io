@@ -23,6 +23,14 @@ export const adres = (y: Yazi) => `/yazilar/${y.id}/`;
 
 export const cizimi = (y: Yazi) => cizimler[y.data.cizim ?? y.data.eserler[0].tur];
 
+export const bolumu = (y: Yazi) => y.data.bolum ?? y.data.tarih.getUTCFullYear();
+
+// Yazıları yıl başlıklarına ayırır, en yeni yıl önce gelir.
+export function yillaraAyir(yazilar: Yazi[]) {
+  const yillar = [...new Set(yazilar.map(bolumu))].sort((a, b) => b - a);
+  return yillar.map((yil) => ({ yil, yazilar: yazilar.filter((y) => bolumu(y) === yil) }));
+}
+
 export const tarihYaz = (t: Date) =>
   t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 

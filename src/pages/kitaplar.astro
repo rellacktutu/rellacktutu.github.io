@@ -2,7 +2,7 @@
 import Sayfa from '../layouts/Sayfa.astro';
 import Kart from '../components/Kart.astro';
 import Lamba from '../components/Lamba.astro';
-import { adres, eserleri, turuOlan, yazilariGetir } from '../yazilar';
+import { adres, eserleri, turuOlan, yazilariGetir, yillaraAyir } from '../yazilar';
 
 const yazilar = turuOlan(await yazilariGetir(), 'kitap');
 const kitaplar = eserleri(yazilar, 'kitap');
@@ -43,5 +43,12 @@ const boy = (ad: string, kisi: string) => Math.min(400, Math.max(290, Math.max(a
       <Lamba />
     </div>
   </section>
-  {yazilar.length > 0 && <section class="kap bolum"><div class="izgara dar">{yazilar.map((y) => <Kart yazi={y} />)}</div></section>}
+  {
+    yillaraAyir(yazilar).map(({ yil, yazilar: yilinYazilari }) => (
+      <section class="kap bolum" id={`yil-${yil}`}>
+        <h2>{yil}</h2>
+        <div class="izgara dar">{yilinYazilari.map((y) => <Kart yazi={y} seviye="h3" />)}</div>
+      </section>
+    ))
+  }
 </Sayfa>

@@ -1,15 +1,17 @@
 ---
 import { render } from 'astro:content';
 import Sayfa from '../../layouts/Sayfa.astro';
-import { cizimi, etiket, tarihYaz, yazilariGetir, type Yazi } from '../../yazilar';
+import Gorsel from '../../components/Gorsel.astro';
+import { etiket, tarihYaz, yazilariGetir, type Yazi } from '../../yazilar';
 
 export async function getStaticPaths() {
   return (await yazilariGetir()).map((yazi) => ({ params: { id: yazi.id }, props: { yazi } }));
 }
 
 const { yazi } = Astro.props as { yazi: Yazi };
-const { Content } = await render(yazi);
-const { baslik, ozet, tarih, eserler } = yazi.data;
+const { Content, headings } = await render(yazi);
+const { baslik, ozet, tarih, eserler, dil } = yazi.data;
+const basliklar = headings.filter((h) => h.depth === 2);
 ---
 
 <Sayfa baslik={baslik} aciklama={ozet}>
@@ -18,15 +20,23 @@ const { baslik, ozet, tarih, eserler } = yazi.data;
       <div class="kap yazi-ust">
         <div>
           <div class="tur">{etiket(yazi)}</div>
-          <h1>{baslik}</h1>
+          <h1 lang={dil}>{baslik}</h1>
           <p>{ozet}</p>
           <time datetime={tarih.toISOString().slice(0, 10)}>{tarihYaz(tarih)}</time>
         </div>
-        <div class="cizim" set:html={cizimi(yazi)} />
+        <Gorsel yazi={yazi} />
       </div>
     </div>
     <div class="metin">
-      <Content />
+      {
+        basliklar.length > 3 && (
+          <nav class="icindekiler" aria-label="İçindekiler">
+            <strong>İçindekiler</strong>
+            <ul lang={dil}>{basliklar.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+          </nav>
+        )
+      }
+      <div class="govde" lang={dil}><Content /></div>
       <div class="kunye">
         {eserler.map((e) => <div><strong>{e.ad}</strong><br />{[e.kisi, e.tur === 'kitap' ? 'kitap' : 'film', e.yil].filter(Boolean).join(', ')}</div>)}
       </div>
